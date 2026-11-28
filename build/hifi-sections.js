@@ -1574,7 +1574,17 @@ function Footer() {
     className: "footer-col"
   }, /*#__PURE__*/React.createElement("h5", null, "Contact"), /*#__PURE__*/React.createElement("a", {
     href: "mailto:marne.outdoor.experiences@gmail.com"
-  }, "marne.outdoor.experiences@gmail.com"), /*#__PURE__*/React.createElement("a", reg("footer"), "S'inscrire"), /*#__PURE__*/React.createElement("a", {
+  }, "marne.outdoor.experiences@gmail.com"), /*#__PURE__*/React.createElement("a", {
+    href: "https://www.facebook.com/marne.outdoor.experiences/",
+    target: "_blank",
+    rel: "noopener",
+    "aria-label": "Marne Outdoor XP sur Facebook (nouvel onglet)"
+  }, "Facebook"), /*#__PURE__*/React.createElement("a", {
+    href: "https://www.instagram.com/marne.outdoor.experiences/",
+    target: "_blank",
+    rel: "noopener",
+    "aria-label": "Marne Outdoor XP sur Instagram (nouvel onglet)"
+  }, "Instagram"), /*#__PURE__*/React.createElement("a", reg("footer"), "S'inscrire"), /*#__PURE__*/React.createElement("a", {
     href: MEET_B2B,
     target: "_blank",
     rel: "noopener"
