@@ -184,6 +184,18 @@ function Icon({
       d: "M14 8.5V7c0-.8.4-1 1-1h1.5V3H14c-2 0-3.3 1.3-3.3 3.4v2.1H8.5V12h2.2v9h3.3v-9h2.3l.5-3.5H14z",
       fill: "currentColor",
       stroke: "none"
+    }),
+    instagram: /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("rect", {
+      x: 3.5, y: 3.5, width: 17, height: 17, rx: 5
+    }), /*#__PURE__*/React.createElement("circle", {
+      cx: 12, cy: 12, r: 4
+    }), /*#__PURE__*/React.createElement("circle", {
+      cx: 17.2, cy: 6.8, r: 1, fill: "currentColor", stroke: "none"
+    })),
+    strava: /*#__PURE__*/React.createElement("path", {
+      d: "M10.2 2.5 4.5 13.6h3.4l2.3-4.5 2.3 4.5h3.4L10.2 2.5zm5.7 11.1-1.7 3.3-1.7-3.3H10l4.2 8.1 4.2-8.1h-2.5z",
+      fill: "currentColor",
+      stroke: "none"
     })
   };
   return /*#__PURE__*/React.createElement("svg", p, g[n] || null);

@@ -789,3 +789,30 @@ html.hero-urgency{ margin:14px 0 0; font-size:14px; font-weight:700; letter-spac
   /* pied de page : la dernière ligne n'est plus cachée par la barre */
   .footer{ padding-bottom:calc(100px + env(safe-area-inset-bottom)); }
 }
+
+/* ---------- réseaux sociaux (02/12/2026) ---------- */
+.social-row{ display:flex; gap:10px; align-items:center; }
+.social-btn{ width:44px; height:44px; border-radius:50%; border:1px solid var(--hair-on-ink); color:var(--on-ink); display:inline-flex; align-items:center; justify-content:center; transition:border-color .16s, color .16s, background .16s, transform .16s; }
+.social-btn:hover{ border-color:var(--gold); color:var(--gold); transform:translateY(-2px); }
+.social-btn:focus-visible{ outline-color:var(--gold); }
+.nav-social{ gap:8px; margin-right:4px; }
+.nav-social .social-btn{ width:40px; height:40px; }
+.footer-social{ margin-top:16px; }
+.menu-social{ margin-top:22px; justify-content:center; border:0; }
+.mobile-menu .menu-social a{ font-family:var(--text); font-size:0; padding:0; border:1px solid var(--hair-on-ink); }
+@media (max-width:920px){ .nav-social{ display:none; } }
+
+/* ---------- Trail de Blancs-Coteaux (02/12/2026) ---------- */
+.tbc-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:center; }
+.tbc-photo img{ width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:var(--radius-lg); box-shadow:var(--sh-lg); }
+.tbc-logo{ height:64px; width:auto; margin:18px 0 6px; }
+.tbc-title{ font-size:clamp(34px,4.6vw,52px); margin-top:14px; }
+.tbc-lead{ color:var(--on-ink-2); margin:18px 0 0; text-align:justify; hyphens:none; -webkit-hyphens:none; }
+.tbc-chips{ display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 28px; }
+@media (max-width:920px){ .tbc-grid{ grid-template-columns:minmax(0,1fr); gap:32px; } }
+@media (max-width:600px){
+  .tbc-text{ text-align:center; display:flex; flex-direction:column; align-items:center; }
+  .tbc-lead{ text-align:left; }
+  .tbc-chips{ justify-content:center; }
+  .tbc-cta{ width:100%; justify-content:center; white-space:normal; text-align:center; }
+}

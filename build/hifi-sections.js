@@ -126,6 +126,43 @@ const NAV = [{
   l: "FAQ"
 }];
 
+/* ---------- réseaux sociaux de Marne Outdoor Expériences ----------
+   Un réseau sans adresse (url: "") n'est pas affiché : renseigner l'adresse Strava quand le club existe. */
+const SOCIALS = [{
+  k: "facebook",
+  l: "Facebook",
+  url: "https://www.facebook.com/marne.outdoor.experiences/"
+}, {
+  k: "instagram",
+  l: "Instagram",
+  url: "https://www.instagram.com/marne.outdoor.experiences/"
+}, {
+  k: "strava",
+  l: "Strava",
+  url: ""
+}];
+function SocialLinks({
+  cls
+}) {
+  const list = SOCIALS.filter(x => x.url);
+  if (!list.length) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "social-row" + (cls ? " " + cls : "")
+  }, list.map(x => /*#__PURE__*/React.createElement("a", {
+    key: x.k,
+    className: "social-btn",
+    href: x.url,
+    target: "_blank",
+    rel: "noopener",
+    "aria-label": "Marne Outdoor Exp\xE9riences sur " + x.l,
+    title: x.l,
+    "data-cta": "reseau-" + x.k
+  }, /*#__PURE__*/React.createElement(Icon, {
+    n: x.k,
+    s: 18
+  }))));
+}
+
 /* ---------- nav ---------- */
 function Nav() {
   const [solid, setSolid] = useState(false);
@@ -177,7 +214,9 @@ function Nav() {
     href: "#" + n.id
   }, n.l))), /*#__PURE__*/React.createElement("div", {
     className: "nav-cta"
-  }, /*#__PURE__*/React.createElement("a", {
+  }, /*#__PURE__*/React.createElement(SocialLinks, {
+    cls: "nav-social"
+  }), /*#__PURE__*/React.createElement("a", {
     className: "btn btn-gold nav-partner",
     href: "#partenaires"
   }, "Partenaire"), /*#__PURE__*/React.createElement("a", _extends({
@@ -214,7 +253,9 @@ function Nav() {
   }, n.l)), /*#__PURE__*/React.createElement("a", {
     href: "#partenaires",
     onClick: close
-  }, "Partenaires"), /*#__PURE__*/React.createElement("a", _extends({
+  }, "Partenaires"), /*#__PURE__*/React.createElement(SocialLinks, {
+    cls: "menu-social"
+  }), /*#__PURE__*/React.createElement("a", _extends({
     className: "btn btn-primary mobile-menu-cta"
   }, reg("menu-mobile"), {
     onClick: close
@@ -1450,6 +1491,61 @@ function Faq() {
   }, reg("faq")), "Je m'inscris"))));
 }
 
+/* ---------- Trail de Blancs-Coteaux (même organisateur) ----------
+   Faits repris du site officiel traildeblancs-coteaux.fr : à tenir à jour avec lui. */
+const TBC_URL = "https://www.traildeblancs-coteaux.fr/?utm_source=traildechaumuzy.fr&utm_medium=site&utm_campaign=blancs-coteaux-2027&utm_content=section";
+function BlancsCoteaux() {
+  const chips = [["calendar", "Dimanche 7 mars 2027"], ["pin", "Vertus (51) - C\xF4te des Blancs"], ["trend", "21 km - D+ 340 m"], ["users", "500 dossards"]];
+  return /*#__PURE__*/React.createElement("section", {
+    className: "section dark tbc",
+    id: "blancs-coteaux"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "wrap tbc-grid"
+  }, /*#__PURE__*/React.createElement(Reveal, {
+    className: "tbc-photo"
+  }, /*#__PURE__*/React.createElement("img", {
+    src: "assets/photo-blancs-coteaux-vertus.webp",
+    alt: "\xC9glise Saint-Martin et lavoir de Vertus, village de d\xE9part du Trail de Blancs-Coteaux",
+    width: "780",
+    height: "520",
+    loading: "lazy",
+    decoding: "async"
+  })), /*#__PURE__*/React.createElement(Reveal, {
+    className: "tbc-text",
+    d: 1
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "Du m\xEAme organisateur"), /*#__PURE__*/React.createElement("img", {
+    className: "tbc-logo",
+    src: "assets/logo-trail-blancs-coteaux-white.webp",
+    alt: "Trail de Blancs-Coteaux",
+    width: "303",
+    height: "180",
+    loading: "lazy"
+  }), /*#__PURE__*/React.createElement("h2", {
+    className: "display tbc-title"
+  }, "Un mois avant Chaumuzy,", /*#__PURE__*/React.createElement("br", null), "cap sur la C\xF4te des Blancs"), /*#__PURE__*/React.createElement("p", {
+    className: "lead tbc-lead"
+  }, "Le Trail de Blancs-Coteaux traverse la C\xF4te des Blancs, entre coteaux de chardonnay et villages vignerons, au d\xE9part de Vertus. Un parcours. Un terroir d'exception. Une seule aventure."), /*#__PURE__*/React.createElement("div", {
+    className: "tbc-chips"
+  }, chips.map(([ic, t]) => /*#__PURE__*/React.createElement("span", {
+    className: "chip",
+    key: t
+  }, /*#__PURE__*/React.createElement(Icon, {
+    n: ic,
+    s: 15
+  }), " ", t))), /*#__PURE__*/React.createElement("a", {
+    className: "btn btn-gold tbc-cta",
+    href: TBC_URL,
+    target: "_blank",
+    rel: "noopener",
+    "data-cta": "blancs-coteaux"
+  }, "D\xE9couvrir le Trail de Blancs\u2011Coteaux ", /*#__PURE__*/React.createElement(Icon, {
+    n: "arrow",
+    s: 16
+  })))));
+}
+
 /* ---------- footer ---------- */
 function ShareRow() {
   const [copied, setCopied] = useState(false);
@@ -1550,20 +1646,9 @@ function Footer() {
       height: 46,
       width: "auto"
     }
+  })), /*#__PURE__*/React.createElement(SocialLinks, {
+    cls: "footer-social"
   })), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 10,
-      marginTop: 14
-    }
-  }, COMMUNES.map(c => /*#__PURE__*/React.createElement("span", {
-    className: "chip",
-    key: c.nm,
-    style: {
-      fontSize: 12,
-      padding: "5px 11px"
-    }
-  }, c.nm)).slice(0, 0))), /*#__PURE__*/React.createElement("div", {
     className: "footer-cols"
   }, /*#__PURE__*/React.createElement("div", {
     className: "footer-col"
@@ -1584,7 +1669,9 @@ function Footer() {
     href: "mentions-legales.html"
   }, "Mentions l\xE9gales"), /*#__PURE__*/React.createElement("a", {
     href: "confidentialite.html"
-  }, "Confidentialit\xE9 (RGPD)")))), /*#__PURE__*/React.createElement(ShareRow, null), /*#__PURE__*/React.createElement("div", {
+  }, "Confidentialit\xE9 (RGPD)"), /*#__PURE__*/React.createElement("a", {
+    href: "#blancs-coteaux"
+  }, "Trail de Blancs-Coteaux")))), /*#__PURE__*/React.createElement(ShareRow, null), /*#__PURE__*/React.createElement("div", {
     className: "footer-bottom"
   }, /*#__PURE__*/React.createElement("span", null, "\xA9 2026 Marne Outdoor Exp\xE9riences - Tous droits r\xE9serv\xE9s"), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -1649,6 +1736,7 @@ function StickyCTA() {
   }, reg("barre-mobile")), "S'inscrire")));
 }
 Object.assign(window, {
+  BlancsCoteaux,
   Nav,
   Hero,
   Territoire,
