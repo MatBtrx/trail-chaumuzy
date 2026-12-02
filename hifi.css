@@ -763,3 +763,27 @@ html.hero-urgency{ margin:14px 0 0; font-size:14px; font-weight:700; letter-spac
   .bnv-atouts{ margin-top:40px; padding-top:32px; }
   .bnv-cta{ margin-top:44px; }
 }
+
+/* ---------- optimisation mobile (02/12/2026) ---------- */
+@media (max-width:600px){
+  /* profil d'élévation : hauteur calée sur le dessin (plus de vide au-dessus) */
+  .elev{ flex:none; min-height:0; aspect-ratio:480/214; }
+  .elev svg{ display:block; }
+  /* carte du parcours : hauteur fixe pour que les noms de communes restent dans le cadre */
+  .routemap{ flex:none; min-height:0; }
+  .routemap > svg{ flex:none; height:270px; }
+  /* cartes partenaires : pas d'espace réservé au prix masqué */
+  .tier-price:has(> span[style*="hidden"]){ display:none; }
+  /* zones à toucher d'au moins 44 px */
+  .nav-burger{ padding:9px; margin-right:-9px; }
+  .share-label{ min-height:44px; padding:0 12px; }
+  /* compte à rebours : libellés plus lisibles */
+  .cd-unit .lbl{ font-size:11px; letter-spacing:.1em; }
+  /* barre d'inscription en bas : compacte (le bouton seul), et un seul « S'inscrire » visible à la fois */
+  .sticky-cta .txt{ display:none; }
+  .sticky-cta .inner{ padding:8px 16px calc(8px + env(safe-area-inset-bottom)); }
+  .sticky-cta .btn-primary{ padding:13px 18px; }
+  body:has(.sticky-cta.show) .nav .nav-cta .btn-primary{ display:none; }
+  /* pied de page : la dernière ligne n'est plus cachée par la barre */
+  .footer{ padding-bottom:calc(100px + env(safe-area-inset-bottom)); }
+}
