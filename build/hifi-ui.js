@@ -185,6 +185,9 @@ function Icon({
       fill: "currentColor",
       stroke: "none"
     }),
+    facebookLine: /*#__PURE__*/React.createElement("path", {
+      d: "M15.5 3.5h-2.2A3.3 3.3 0 0 0 10 6.8v2.7H7.5v3H10v8h3v-8h2.4l.6-3h-3V7.2c0-.6.4-.9.9-.9h1.6z"
+    }),
     instagram: /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("rect", {
       x: 3.5, y: 3.5, width: 17, height: 17, rx: 5
     }), /*#__PURE__*/React.createElement("circle", {
@@ -193,9 +196,7 @@ function Icon({
       cx: 17.2, cy: 6.8, r: 1, fill: "currentColor", stroke: "none"
     })),
     strava: /*#__PURE__*/React.createElement("path", {
-      d: "M10.2 2.5 4.5 13.6h3.4l2.3-4.5 2.3 4.5h3.4L10.2 2.5zm5.7 11.1-1.7 3.3-1.7-3.3H10l4.2 8.1 4.2-8.1h-2.5z",
-      fill: "currentColor",
-      stroke: "none"
+      d: "M4.5 13.5 10.2 3l5.7 10.5M10.5 13.5l3.7 7 3.7-7"
     })
   };
   return /*#__PURE__*/React.createElement("svg", p, g[n] || null);

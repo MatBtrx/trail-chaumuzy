@@ -158,7 +158,7 @@ function SocialLinks({
     title: x.l,
     "data-cta": "reseau-" + x.k
   }, /*#__PURE__*/React.createElement(Icon, {
-    n: x.k,
+    n: x.k === "facebook" ? "facebookLine" : x.k,
     s: 18
   }))));
 }
