@@ -784,6 +784,8 @@ html.hero-urgency{ margin:14px 0 0; font-size:14px; font-weight:700; letter-spac
   .sticky-cta .inner{ padding:8px 16px calc(8px + env(safe-area-inset-bottom)); }
   .sticky-cta .btn-primary{ padding:13px 18px; }
   body:has(.sticky-cta.show) .nav .nav-cta .btn-primary{ display:none; }
+  /* textes justifiés sur ordinateur : alignés à gauche sur mobile (pas de grands blancs entre les mots) */
+  .hero-sub, #territoire .reveal > p.lead, .par-left > p.lead, #partenaires .section-head .lead, .faq-a p{ text-align:left; text-align-last:auto; }
   /* pied de page : la dernière ligne n'est plus cachée par la barre */
   .footer{ padding-bottom:calc(100px + env(safe-area-inset-bottom)); }
 }

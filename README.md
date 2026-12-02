@@ -72,7 +72,7 @@ Projet Vercel : équipe `synapse-sport`, projet `trail-chaumuzy`. Aucun secret (
 Search Console : soumettre `sitemap.xml` et demander l'indexation de la page d'accueil après une grosse mise à jour. Vérifier l'image de partage avec le Facebook Sharing Debugger ou LinkedIn Post Inspector.
 
 ## Historique utile
-- **02/12/2026 (mobile)** : barre « S'inscrire » du bas compacte (71 px au lieu de 101) et bouton du menu masqué quand elle est affichée, dernière ligne du pied de page dégagée, carte et profil d'élévation sans vide, cartes partenaires sans espace réservé au prix, boutons à toucher d'au moins 44 px (bloc « optimisation mobile » en fin de `hifi.css`).
+- **02/12/2026 (mobile)** : barre « S'inscrire » du bas compacte (71 px au lieu de 101) et bouton du menu masqué quand elle est affichée, dernière ligne du pied de page dégagée, carte et profil d'élévation sans vide, cartes partenaires sans espace réservé au prix, boutons à toucher d'au moins 44 px, textes justifiés alignés à gauche sur mobile (bloc « optimisation mobile » en fin de `hifi.css`).
 - **27/11/2026** : l'adresse technique trail-chaumuzy.vercel.app redirige (301/308) vers www.traildechaumuzy.fr (règle `has: host` dans `vercel.json`), pour éviter le contenu en double dans Google.
 - **17/11/2026 (optimisation)** : contenu de l'accueil pré-rendu dans `index.html` (lisible sans JavaScript), thème définitif dans le HTML, React hébergé dans `vendor/`, logos en WebP (fin du chargement de `logo-data.js`), `llms.txt`, sitemap à jour, lien du calendrier corrigé (traildechaumuzy.fr).
 - **17/11/2026** : rendez-vous partenaires et entreprises via Cal.com (15 min), plus de lien Brevo.
